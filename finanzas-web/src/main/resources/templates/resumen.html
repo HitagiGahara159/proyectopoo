@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resumen Financiero</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header th:replace="~{fragments :: cabecera('resumen')}"></header>
+  <main>
+    <section class="tarjeta perfil">
+      <div><small>ESTUDIANTE</small><strong th:text="${estudiante.nombre}"></strong></div>
+      <div><small>CÓDIGO</small><strong th:text="${estudiante.codigo}"></strong></div>
+      <div><small>CARRERA</small><strong th:text="${estudiante.carrera}"></strong></div>
+      <div><small>SALDO DISPONIBLE</small>
+        <strong th:classappend="${saldo >= 0} ? 'verde-txt' : 'rojo-txt'"
+                th:text="'S/ ' + ${#numbers.formatDecimal(saldo, 1, 'COMMA', 2, 'POINT')}"></strong></div>
+    </section>
+
+    <div class="dos-columnas">
+      <section class="tarjeta">
+        <h2>Estado de Presupuestos</h2>
+        <table>
+          <thead><tr><th>Categoría</th><th class="num">Gastado (S/)</th><th class="num">Límite (S/)</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr th:each="p : ${presupuestos}">
+              <td th:text="${p.categoria}"></td>
+              <td class="num" th:text="${#numbers.formatDecimal(p.gastado, 1, 'COMMA', 2, 'POINT')}"></td>
+              <td class="num" th:text="${#numbers.formatDecimal(p.limite, 1, 'COMMA', 2, 'POINT')}"></td>
+              <td><span class="etiqueta" th:classappend="${p.excedido} ? 'gas' : 'ing'" th:text="${p.excedido} ? 'EXCEDIDO' : 'OK'"></span></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(presupuestos)}"><td colspan="4" class="vacio">Aún no hay presupuestos.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Progreso de Metas de Ahorro</h2>
+        <table>
+          <thead><tr><th>Meta</th><th class="num">Ahorrado (S/)</th><th class="num">Objetivo (S/)</th><th>Avance</th></tr></thead>
+          <tbody>
+            <tr th:each="m : ${metas}">
+              <td th:text="${m.nombre}"></td>
+              <td class="num" th:text="${#numbers.formatDecimal(m.montoAhorrado, 1, 'COMMA', 2, 'POINT')}"></td>
+              <td class="num" th:text="${#numbers.formatDecimal(m.montoObjetivo, 1, 'COMMA', 2, 'POINT')}"></td>
+              <td><progress max="100" th:value="${m.progreso}"></progress>
+                  <span th:text="${#numbers.formatDecimal(m.progreso, 1, 0)} + '%'"></span></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(metas)}"><td colspan="4" class="vacio">Aún no hay metas.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

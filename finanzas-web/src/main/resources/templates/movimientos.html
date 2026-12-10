@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movimientos y Registro</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header th:replace="~{fragments :: cabecera('movimientos')}"></header>
+  <main>
+    <div th:replace="~{fragments :: mensajes}"></div>
+    <div class="dos-columnas formulario-lateral">
+      <section class="tarjeta">
+        <h2>Formulario de Transacción</h2>
+        <form method="post">
+          <label>Monto (S/)
+            <input type="text" name="monto" inputmode="decimal" required>
+          </label>
+          <label>Descripción
+            <input type="text" name="descripcion" required>
+          </label>
+          <label>Categoría
+            <select name="categoria">
+              <option th:each="c : ${categorias}" th:value="${c}" th:text="${c}"></option>
+            </select>
+          </label>
+          <button class="verde" type="submit" formaction="/movimientos/ingreso">+ Registrar Ingreso</button>
+          <button class="rojo" type="submit" formaction="/movimientos/gasto">- Registrar Gasto</button>
+        </form>
+      </section>
+      <section class="tarjeta">
+        <h2>Historial (más recientes arriba)</h2>
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Fecha</th><th>Tipo</th><th>Categoría</th><th>Descripción</th><th class="num">Monto (S/)</th></tr>
+            </thead>
+            <tbody>
+              <tr th:each="t : ${transacciones}">
+                <td th:text="${t.id}"></td>
+                <td th:text="${t.fecha}"></td>
+                <td><span class="etiqueta" th:classappend="${t.tipo == 'INGRESO'} ? 'ing' : 'gas'" th:text="${t.tipo}"></span></td>
+                <td th:text="${t.categoria.nombre}"></td>
+                <td th:text="${t.descripcion}"></td>
+                <td class="num" th:text="${#numbers.formatDecimal(t.monto, 1, 'COMMA', 2, 'POINT')}"></td>
+              </tr>
+              <tr th:if="${#lists.isEmpty(transacciones)}"><td colspan="6" class="vacio">Aún no hay movimientos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

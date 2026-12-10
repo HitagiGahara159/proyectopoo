@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Barra superior + pestañas (equivale al panel superior y al JTabbedPane de FrmFinanzas) -->
+<header th:fragment="cabecera(activa)">
+  <div class="barra">
+    <div class="titulo" th:text="'CONTROL DE FINANZAS - ' + ${#strings.toUpperCase(estudiante.carrera)}">CONTROL DE FINANZAS</div>
+    <div class="saldo" th:classappend="${saldo >= 0} ? 'positivo' : 'negativo'"
+         th:text="'Saldo Actual: S/ ' + ${#numbers.formatDecimal(saldo, 1, 'COMMA', 2, 'POINT')}">Saldo Actual</div>
+  </div>
+  <nav class="pestanas">
+    <a href="/movimientos" th:classappend="${activa == 'movimientos'} ? 'activa'">1. Movimientos y Registro</a>
+    <a href="/planificacion" th:classappend="${activa == 'planificacion'} ? 'activa'">2. Presupuestos y Metas</a>
+    <a href="/resumen" th:classappend="${activa == 'resumen'} ? 'activa'">3. Resumen Financiero</a>
+    <a href="/salir" class="salir">Salir</a>
+  </nav>
+</header>
+
+<!-- Mensajes (equivalen a los JOptionPane) -->
+<div th:fragment="mensajes">
+  <div class="msg ok" th:if="${ok}" th:text="${ok}"></div>
+  <div class="msg alerta" th:if="${alerta}" th:text="${alerta}"></div>
+  <div class="msg error" th:if="${error}" th:text="${error}"></div>
+</div>
+
+</body>
+</html>

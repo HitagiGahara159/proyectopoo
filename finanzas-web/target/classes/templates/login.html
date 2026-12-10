@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso - Finanzas del Estudiante</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="centrado">
+  <main class="tarjeta acceso">
+    <h1>Acceso - Finanzas del Estudiante</h1>
+    <div class="msg error" th:if="${error}" th:text="${error}"></div>
+    <form method="post" action="/acceso">
+      <label>Nombre
+        <input type="text" name="nombre" th:value="${nombre}" required>
+      </label>
+      <label>Correo
+        <input type="email" name="correo" th:value="${correo}" required>
+      </label>
+      <label>Código
+        <input type="text" name="codigo" th:value="${codigo}" required>
+      </label>
+      <label>Carrera
+        <input type="text" name="carrera" th:value="${carrera}" required>
+      </label>
+      <button class="azul" type="submit">Ingresar</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presupuestos y Metas</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header th:replace="~{fragments :: cabecera('planificacion')}"></header>
+  <main>
+    <div th:replace="~{fragments :: mensajes}"></div>
+    <div class="dos-columnas">
+      <section class="tarjeta">
+        <h2>Definir Presupuesto por Categoría</h2>
+        <form method="post" action="/planificacion/presupuesto">
+          <label>Categoría
+            <select name="categoria">
+              <option th:each="c : ${categorias}" th:value="${c}" th:text="${c}"></option>
+            </select>
+          </label>
+          <label>Límite Mensual (S/)
+            <input type="text" name="limite" inputmode="decimal" required>
+          </label>
+          <button class="azul" type="submit">Guardar Presupuesto</button>
+        </form>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Metas de Ahorro</h2>
+        <form method="post" action="/planificacion/meta">
+          <label>Nombre de la meta
+            <input type="text" name="nombre" required>
+          </label>
+          <label>Monto objetivo (S/)
+            <input type="text" name="objetivo" inputmode="decimal" required>
+          </label>
+          <button class="azul" type="submit">Crear Nueva Meta</button>
+        </form>
+        <hr>
+        <form method="post" action="/planificacion/aportar">
+          <label>Seleccionar meta para aportar
+            <select name="indice">
+              <option th:each="m, fila : ${metas}" th:value="${fila.index}"
+                      th:text="${m.nombre + ' (S/ ' + #numbers.formatDecimal(m.montoAhorrado, 1, 'COMMA', 2, 'POINT') + ' / S/ ' + #numbers.formatDecimal(m.montoObjetivo, 1, 'COMMA', 2, 'POINT') + ')'}"></option>
+            </select>
+          </label>
+          <label>Monto a aportar (S/)
+            <input type="text" name="monto" inputmode="decimal" required>
+          </label>
+          <button class="verde" type="submit">Aportar a Meta Seleccionada</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
